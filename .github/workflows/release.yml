@@ -1,0 +1,76 @@
+name: Build tagged Windows release
+"on":
+  push:
+    tags: ['v*']
+permissions:
+  contents: read
+concurrency:
+  group: dqb2-release-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: windows-2022
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify tag is a reviewed main revision
+        shell: pwsh
+        run: |
+          $version=(Get-Content VERSION -Raw).Trim()
+          if ($env:GITHUB_REF_NAME -ne "v$version") {throw "Tag and VERSION differ"}
+          git merge-base --is-ancestor HEAD origin/main
+          if ($LASTEXITCODE -ne 0) {throw "Tag is not on main"}
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13.3'
+      - run: python tools/audit_source.py
+      - run: python -m pip install -r requirements-build.txt
+      - run: python tools/release.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tagged-release
+          path: out/*
+          if-no-files-found: error
+  release:
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: tagged-release
+          path: release-assets
+      - name: Verify and publish immutable release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          version="${GITHUB_REF_NAME#v}"
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[A-Za-z0-9.-]+)?$ ]]
+          cd release-assets
+          python3 - "$version" <<'PY'
+          import pathlib,hashlib,sys
+          ver=sys.argv[1]; p=pathlib.Path(".")
+          names={f"DQB2-Bulgarian-{stem}-{ver}.zip" for stem in ("Localization","Keyboard","Developer-Source")}
+          assert {x.name for x in p.iterdir()}==names|{"SHA256SUMS.txt"}
+          lines=[x.split(maxsplit=1) for x in (p/"SHA256SUMS.txt").read_text().splitlines()]
+          assert len(lines)==3 and {n for _,n in lines}==names
+          for h,n in lines:assert hashlib.sha256((p/n).read_bytes()).hexdigest()==h
+          PY
+          if gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Existing release will not be overwritten"; exit 1
+          fi
+          flags=()
+          if [[ "$version" == *-* ]]; then flags+=(--prerelease --latest=false); fi
+          gh release create "$GITHUB_REF_NAME" ./*.zip SHA256SUMS.txt --repo "$GITHUB_REPOSITORY" --verify-tag --title "$GITHUB_REF_NAME" --generate-notes "${flags[@]}"
+  nexus:
+    needs: release
+    if: ${{ vars.NEXUS_AUTO_PUBLISH == 'true' }}
+    uses: ./.github/workflows/nexus.yml
+    with:
+      release_tag: ${{ github.ref_name }}
+    secrets: inherit

@@ -1,0 +1,127 @@
+name: Publish verified DQB2 packages to Nexus
+"on":
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: Published GitHub release tag
+        required: true
+        type: string
+      package:
+        description: Exact file group
+        required: true
+        type: choice
+        options: [main, keyboard, source]
+      mode:
+        description: First file or update existing permanent group
+        required: true
+        type: choice
+        options: [first, update]
+  workflow_call:
+    inputs:
+      release_tag:
+        required: true
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: dqb2-bulgarian-nexus
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: ${{ github.event_name == 'workflow_dispatch' || vars.NEXUS_AUTO_PUBLISH == 'true' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        package: ${{ fromJSON(github.event_name == 'workflow_dispatch' && format('["{0}"]', inputs.package) || '["main","keyboard","source"]') }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RELEASE_TAG: ${{ inputs.release_tag || github.event.release.tag_name }}
+      UPLOAD_MODE: ${{ github.event_name == 'workflow_dispatch' && inputs.mode || 'update' }}
+      PACKAGE: ${{ matrix.package }}
+      EXPECTED_PAGE_NAME: ${{ vars.NEXUS_PAGE_NAME }}
+      EXPECTED_MAIN_NAME: ${{ vars.NEXUS_MAIN_FILE_NAME || 'DQB2 - Bulgarian Localization' }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify tag and select only intended archive
+        id: route
+        env:
+          MAIN_ID: ${{ secrets.NEXUS_BULGARIAN_LOC_FILE_ID }}
+          KEYBOARD_ID: ${{ secrets.NEXUS_BULGARIAN_KEYBOARD_FILE_ID }}
+          SOURCE_ID: ${{ secrets.NEXUS_BULGARIAN_SOURCE_FILE_ID }}
+          KEYBOARD_NAME: ${{ vars.NEXUS_KEYBOARD_FILE_NAME || 'DQB2 - Bulgarian Cyrillic Keyboard' }}
+          SOURCE_NAME: ${{ vars.NEXUS_SOURCE_FILE_NAME || 'DQB2 - Bulgarian Developer Source' }}
+        run: |
+          set -euo pipefail
+          [[ "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-[A-Za-z0-9.-]+)?$ ]]
+          git merge-base --is-ancestor "$RELEASE_TAG^{commit}" HEAD
+          [[ "$(git show "$RELEASE_TAG:VERSION" | tr -d '\r\n')" == "${RELEASE_TAG#v}" ]]
+          case "$PACKAGE" in
+            main) stem=Localization; name="$EXPECTED_MAIN_NAME"; file_id="$MAIN_ID"; category=main ;;
+            keyboard) stem=Keyboard; name="$KEYBOARD_NAME"; file_id="$KEYBOARD_ID"; category=optional ;;
+            source) stem=Developer-Source; name="$SOURCE_NAME"; file_id="$SOURCE_ID"; category=optional ;;
+            *) exit 1 ;;
+          esac
+          if [[ "$UPLOAD_MODE" == update && -z "$file_id" && "$GITHUB_EVENT_NAME" != workflow_dispatch ]]; then
+            echo "Automatic update skipped; no permanent file-group secret."
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          [[ -n "$EXPECTED_PAGE_NAME" && -n "$name" ]]
+          [[ "$UPLOAD_MODE" == first && -z "$file_id" || "$UPLOAD_MODE" == update && -n "$file_id" ]]
+          version="${RELEASE_TAG#v}"
+          archive="DQB2-Bulgarian-$stem-$version.zip"
+          gh release view "$RELEASE_TAG" --json isDraft --jq 'if .isDraft then error("draft") else true end'
+          mkdir -p release-assets
+          gh release download "$RELEASE_TAG" --pattern "$archive" --pattern SHA256SUMS.txt --dir release-assets
+          python3 - "$archive" <<'PY'
+          import sys, pathlib, hashlib
+          name=sys.argv[1]; root=pathlib.Path("release-assets")
+          lines=[x.split(maxsplit=1) for x in (root/"SHA256SUMS.txt").read_text().splitlines() if x]
+          matching=[h for h,n in lines if n==name]
+          assert matching==[hashlib.sha256((root/name).read_bytes()).hexdigest()]
+          PY
+          printf 'enabled=true\npath=release-assets/%s\nversion=%s\nname=%s\ncategory=%s\n' "$archive" "$version" "$name" "$category" >> "$GITHUB_OUTPUT"
+      - name: Verify exact Nexus destination
+        if: steps.route.outputs.enabled == 'true'
+        env:
+          NEXUS_API_KEY: ${{ secrets.NEXUS_API_KEY }}
+          NEXUS_GAME_DOMAIN: dragonquestbuilders2
+          NEXUS_MOD_ID: ${{ secrets.NEXUS_BULGARIAN_LOC_MOD_ID }}
+          NEXUS_FILE_ID: ${{ matrix.package == 'main' && secrets.NEXUS_BULGARIAN_LOC_FILE_ID || matrix.package == 'keyboard' && secrets.NEXUS_BULGARIAN_KEYBOARD_FILE_ID || matrix.package == 'source' && secrets.NEXUS_BULGARIAN_SOURCE_FILE_ID || '' }}
+          EXPECTED_FILE_NAME: ${{ steps.route.outputs.name }}
+          MOD_FILE_CATEGORY: ${{ steps.route.outputs.category }}
+        run: node .github/scripts/nexus-preflight.mjs
+      - name: Create first file group
+        if: steps.route.outputs.enabled == 'true' && env.UPLOAD_MODE == 'first'
+        env:
+          NEXUS_API_KEY: ${{ secrets.NEXUS_API_KEY }}
+          NEXUS_GAME_DOMAIN: dragonquestbuilders2
+          NEXUS_MOD_ID: ${{ secrets.NEXUS_BULGARIAN_LOC_MOD_ID }}
+          RELEASE_ASSET: ${{ steps.route.outputs.path }}
+          MOD_VERSION: ${{ steps.route.outputs.version }}
+          MOD_DISPLAY_NAME: ${{ steps.route.outputs.name }}
+          MOD_DESCRIPTION: GitHub release ${{ env.RELEASE_TAG }}
+          MOD_FILE_CATEGORY: ${{ steps.route.outputs.category }}
+        run: node .github/scripts/nexus-bootstrap-upload.mjs
+      - name: Update permanent file group
+        if: steps.route.outputs.enabled == 'true' && env.UPLOAD_MODE == 'update'
+        uses: Nexus-Mods/upload-action@c96019556046053aa26044b44396cd38929daf23
+        with:
+          api_key: ${{ secrets.NEXUS_API_KEY }}
+          file_id: ${{ matrix.package == 'main' && secrets.NEXUS_BULGARIAN_LOC_FILE_ID || matrix.package == 'keyboard' && secrets.NEXUS_BULGARIAN_KEYBOARD_FILE_ID || matrix.package == 'source' && secrets.NEXUS_BULGARIAN_SOURCE_FILE_ID || '' }}
+          filename: ${{ steps.route.outputs.path }}
+          version: ${{ steps.route.outputs.version }}
+          display_name: ${{ steps.route.outputs.name }}
+          description: GitHub release ${{ env.RELEASE_TAG }}
+          category: ${{ steps.route.outputs.category }}
+          archive_existing_version: false
+          update_mod_version: ${{ matrix.package == 'main' }}

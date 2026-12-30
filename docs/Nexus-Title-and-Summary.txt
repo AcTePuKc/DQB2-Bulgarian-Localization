@@ -1,0 +1,18 @@
+Title: Bulgarian Localization | Български превод
+Version: 0.1.0-beta.1
+Category: Translations (if available)
+
+Summary:
+Bulgarian localization for DQB2 (Steam EU, Windows). First public beta with translated text, Cyrillic fonts and UI. Non-destructive local installer; requires DQB2 Mod Manager.
+
+Main File:
+DQB2-Bulgarian-Localization-0.1.0-beta.1.zip
+
+Optional File (Cyrillic name entry):
+DQB2-Bulgarian-Keyboard-0.1.0-beta.1.zip
+
+Optional File (for modders / technical reference):
+DQB2-Bulgarian-Developer-Source-0.1.0-beta.1.zip
+
+Changelog:
+First public beta. Includes 46,153 processed text fields, Cyrillic font and UI work, a wider dialogue window and a verified local language cache.

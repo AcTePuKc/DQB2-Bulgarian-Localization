@@ -1,0 +1,56 @@
+# Publishing and repeatable builds
+
+Use this repository exclusively for the Bulgarian localization and its optional
+Cyrillic name-entry keyboard. Do not give write access to shared Mod Manager
+contributors unless you also intend to grant them control of this repository's
+publishing workflow.
+
+## Prepare a translation release locally
+
+Only the local translation workstation needs the owned supported Steam game.
+Rebuild and test the updated translation cache there. Generate a resource
+difference ZIP using tools/localization_delta.py (create GAME QA PAYLOAD).
+Keep original/translated complete archives, raw extraction databases,
+screenshots, private QA evidence and saves outside Git. Never commit game
+archives or secrets. Update the release version constants, payload manifest and
+payload.sha256 together. Verify the rebuilt output against the actual QA cache
+before committing the new payload. For beta.1 the keyboard requires
+the exact beta.1 cache; a tested font-compatible successor is planned.
+
+## GitHub build and release
+
+CI builds all packages and runs the payload self-test with no game installed.
+Review changes in develop and merge through a pull request to main.
+Only after QA and CI, create a version tag on main matching VERSION. The tag
+workflow builds all three archives, verifies the SHA256 inventory and creates
+a GitHub release (prerelease for beta tags). It does not overwrite existing
+releases.
+
+## First Nexus upload and later updates
+
+Add repository Actions secrets (never in source files):
+
+- NEXUS_API_KEY
+- NEXUS_BULGARIAN_LOC_MOD_ID
+
+Set repository variable NEXUS_PAGE_NAME to the exact translation-page title.
+If main/keyboard/source group names differ from the defaults below, set
+NEXUS_MAIN_FILE_NAME, NEXUS_KEYBOARD_FILE_NAME and NEXUS_SOURCE_FILE_NAME.
+
+Defaults:
+- DQB2 - Bulgarian Localization (main)
+- DQB2 - Bulgarian Cyrillic Keyboard (optional)
+- DQB2 - Bulgarian Developer Source (optional)
+
+Run the Nexus workflow manually in first mode for each missing group; main
+must exist before optional groups. If already uploaded via Nexus UI, skip first
+mode and verify their permanent file-group IDs. Set NEXUS_BULGARIAN_LOC_FILE_ID,
+NEXUS_BULGARIAN_KEYBOARD_FILE_ID and NEXUS_BULGARIAN_SOURCE_FILE_ID only after
+verifying the IDs in Nexus file management. An upload response ID may be a
+version ID, not a permanent group ID. The workflow verifies the destination
+and group before upload. It never changes the original Mod Manager or Life Sim.
+
+For subsequent releases, set repository variable NEXUS_AUTO_PUBLISH to true
+only when ready. A published release then updates configured groups;
+missing groups are skipped. Only the main package changes the Nexus mod version.
+No secrets are provided to PR builds and no first upload is automatic.

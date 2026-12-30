@@ -1,0 +1,70 @@
+[size=5][color=#F2CF82][b]Dragon Quest Builders 2 на български[/b][/color][/size]
+
+Първа публична бета на българската локализация за Windows ([color=#00ff00]Steam EU[/color]).
+
+[color=#E6BD70][b]Какво сме направили[/b][/color]
+[list]
+[*]46 153 обработени текстови полета; 19 служебни маркера са запазени умишлено.[/*]
+[*]5 777 редакции в 3 551 различни полета.[/*]
+[*]62 кирилски глифа, от които 44 преработени; 28 текстурни ресурса и един ресурс за оформлението.[/*]
+[*]По-широк диалогов прозорец, преведени менюта, инструкции, ранни сюжетни диалози и динамични надписи.[/*]
+[*]4 314 променени ресурса се възстановяват от оригиналните файлове на играча; 87 598 записа в индекса остават непроменени.[/*]
+[/list]
+
+[color=#E6BD70][b]Инсталиране[/b][/color]
+[list=1]
+[*]Изтеглете и инсталирайте [url=https://github.com/AcTePuKc/DQB2-Mod-Manager/releases/tag/v0.1.0-beta.2]DQB2 Mod Manager[/url]. Нужен е само зареждачът, други модове са по избор, някой имат български в [url=https://github.com/AcTePuKc/DQB2-Mod-Manager/releases]GitHub[/url].[/*]
+[*]Затворете играта, разархивирайте българския пакет и стартирайте DQB2-Bulgarian-Setup.exe.[/*]
+[*]Изберете папката на играта.[/*]
+[*]Стартирайте играта, отворете Mod Manager с F1, включете Bulgarian localization, затворете играта и я стартирайте отново.[/*]
+[*]След стартирането играта ви ще е на Български.[/*]
+[/list]
+
+[color=#E6BD70][b]Незадължителна кирилска клавиатура[/b][/color]
+За въвеждане на имена на кирилица изтегли отделния незадължителен файл DQB2-Bulgarian-Keyboard-0.1.0-beta.1.zip. След като включиш българския пакет от F1, затвори играта напълно и стартирай DQB2-Bulgarian-Keyboard.exe, вместо [b][color=#ff0000]стъпка 5[/color][/b]. Той ще пусне играта през Steam и временно ще активира кирилската клавиатура. За обикновена игра стартирай директно от Steam. Промяната изчезва при изход от играта и е ограничена до точно тази версия и Steam EU 1.7.3d.
+
+[color=#E6BD70][b]Съвместимост и известни ограничения[/b][/color]
+Тествана е Steam EU версията (DQB2_EU.exe, 1.7.3d) за Windows. Други версии, конзоли и Switch не са поддържани за сега. Това е бета, а не окончателно редактиран превод на цялата игра: по-късните сюжетни диалози, динамичните имена и родови форми и някои вградени текстове все още се проверяват. При връщане към оригиналния език кирилските имена може да се покажат като други глифове. Моля, докладвайте точния текст и контекст на грешките, [b][color=#ff7700]по възможност със снимка,[/color][/b] че от едно време знам, че не съм гадател.
+
+[color=#E6BD70][b]Без презаписване на игровите файлове[/b][/color]
+Пакетът съдържа само разликите и инсталатор. Кешът се създава локално от вашето собствено копие на играта. Оригиналните архиви, EXE и записи не се променят. За премахване изключете езиковия пакет, затворете играта и премахнете само папката на превода от mods/localization-cache.
+
+[color=#E6BD70][b]Благодарности[/b][/color]
+Специални благодарности към jerue963410Ai за оригиналния отворен SDK на DQB2 Mod Manager и за възможността да го развием съвместно. 
+[url=https://www.nexusmods.com/dragonquestbuilders2/mods/9]Оригинален Mod Manager[/url] | [url=https://github.com/AcTePuKc/DQB2-Mod-Manager]Общностно GitHub репо[/url]
+
+[line]
+
+[size=5][color=#F2CF82][b]Dragon Quest Builders 2 in Bulgarian[/b][/color][/size]
+
+First public beta of the Bulgarian localization for the Steam EU version on Windows.
+
+[color=#E6BD70][b]What is included[/b][/color]
+[list]
+[*]46,153 processed text fields, with 19 markers deliberately retained.[/*]
+[*]5,777 editorial revisions across 3,551 distinct fields.[/*]
+[*]62 Cyrillic glyph mappings, 44 redesigned glyphs, 28 texture resources and one layout resource.[/*]
+[*]Wider dialogue boxes, localized menus, instructions, early-game dialogue and dynamic notices.[/*]
+[*]4,314 changed resources rebuilt locally from the player's own game files. 87,598 index entries remain unchanged.[/*]
+[/list]
+
+[color=#E6BD70][b]Installation[/b][/color]
+[list=1]
+[*]Install [url=https://github.com/AcTePuKc/DQB2-Mod-Manager/releases/tag/v0.1.0-beta.2]DQB2 Mod Manager[/url]. Only the loader is required; World Clock, Life Sim, Quests and Save Recovery are optional.[/*]
+[*]Close the game. Extract the Bulgarian localization ZIP and run DQB2-Bulgarian-Setup.exe.[/*]
+[*]Select the game folder and create the language cache. No separate Python installation is required.[/*]
+[*]Start the game normally, press F1, enable Bulgarian localization under Startup packages, close the game and restart it.[/*]
+[/list]
+
+[color=#E6BD70][b]Optional Cyrillic keyboard[/b][/color]
+To enter Cyrillic names, download the optional DQB2-Bulgarian-Keyboard-0.1.0-beta.1.zip. After enabling Bulgarian in F1, completely close the game and run DQB2-Bulgarian-Keyboard.exe. It starts the game through Steam and temporarily enables the Cyrillic keyboard. No installed Python is required. For ordinary gameplay, launch directly through Steam. The change ends when the game exits and is restricted to this exact localization beta and Steam EU 1.7.3d.
+
+[color=#E6BD70][b]Compatibility and known limitations[/b][/color]
+Tested on Steam Windows EU (DQB2_EU.exe, version 1.7.3d). Other editions and platforms, including Switch, are not supported. This is an actively reviewed beta, not a claim of complete editorial QA. Later dialogue, dynamic names, gender forms and embedded text still need playtesting. Cyrillic player names can display differently if you return to the original language. Please report the exact text and context of any problem.
+
+[color=#E6BD70][b]Non-destructive installation[/b][/color]
+The package contains the localization differences and a standalone builder, not the original game archives. The cache is generated locally from your own installation. Original game archives, executables and saves are not modified. To remove the translation, disable the language package, close the game and remove only its directory under mods/localization-cache.
+
+[color=#E6BD70][b]Credits[/b][/color]
+Special thanks to jerue963410Ai for sharing the original Mod Manager SDK and making this collaboration possible.
+[url=https://www.nexusmods.com/dragonquestbuilders2/mods/9]Original Mod Manager[/url] | [url=https://github.com/AcTePuKc/DQB2-Mod-Manager]Community GitHub repository[/url]

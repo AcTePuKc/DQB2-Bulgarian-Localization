@@ -1,0 +1,7 @@
+Developer/source inspection package; ordinary players use the setup EXE.
+Use Python 3.13 and PyInstaller 6.20 to build the executable from these
+sources and the resource-difference payload. Pass the payload ZIP and
+payload.sha256 as two data files to PyInstaller. The code deliberately
+does not contain an extracted game archive, a completed game cache,
+a native save, or private translation databases. No uploads or automatic
+activation happen.

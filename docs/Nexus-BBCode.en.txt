@@ -1,0 +1,33 @@
+[size=5][color=#F2CF82][b]Dragon Quest Builders 2 in Bulgarian | 0.1.0-beta.1[/b][/color][/size]
+
+First public beta of the Bulgarian localization for the Steam EU version on Windows.
+
+[color=#E6BD70][b]What is included[/b][/color]
+[list]
+[*]46,153 processed text fields, with 19 markers deliberately retained.
+[*]5,777 editorial revisions across 3,551 distinct fields.
+[*]62 Cyrillic glyph mappings, 44 redesigned glyphs, 28 texture resources and one layout resource.
+[*]Wider dialogue boxes, localized menus, instructions, early-game dialogue and dynamic notices.
+[*]4,314 changed resources rebuilt locally from the player's own game files. 87,598 index entries remain unchanged.
+[/list]
+
+[color=#E6BD70][b]Installation[/b][/color]
+[list=1]
+[*]Install [url=https://github.com/AcTePuKc/DQB2-Mod-Manager/releases/tag/v0.1.0-beta.2]DQB2 Mod Manager[/url]. Only the loader is required; World Clock, Life Sim, Quests and Save Recovery are optional.
+[*]Close the game. Extract the Bulgarian localization ZIP and run DQB2-Bulgarian-Setup.exe.
+[*]Select the game folder and create the language cache. No separate Python installation is required.
+[*]Start the game normally, press F1, enable Bulgarian localization under Startup packages, close the game and restart it.
+[/list]
+
+[color=#E6BD70][b]Optional Cyrillic keyboard[/b][/color]
+To enter Cyrillic names, download the optional DQB2-Bulgarian-Keyboard-0.1.0-beta.1.zip. After enabling Bulgarian in F1, completely close the game and run DQB2-Bulgarian-Keyboard.exe. It starts the game through Steam and temporarily enables the Cyrillic keyboard. No installed Python is required. For ordinary gameplay, launch directly through Steam. The change ends when the game exits and is restricted to this exact localization beta and Steam EU 1.7.3d.
+
+[color=#E6BD70][b]Compatibility and known limitations[/b][/color]
+Tested on Steam Windows EU (DQB2_EU.exe, version 1.7.3d). Other editions and platforms, including Switch, are not supported. This is an actively reviewed beta, not a claim of complete editorial QA. Later dialogue, dynamic names, gender forms and embedded text still need playtesting. Cyrillic player names can display differently if you return to the original language. Please report the exact text and context of any problem.
+
+[color=#E6BD70][b]Non-destructive installation[/b][/color]
+The package contains the localization differences and a standalone builder, not the original game archives. The cache is generated locally from your own installation. Original game archives, executables and saves are not modified. To remove the translation, disable the language package, close the game and remove only its directory under mods/localization-cache.
+
+[color=#E6BD70][b]Credits[/b][/color]
+Special thanks to jerue963410Ai for sharing the original Mod Manager SDK and making this collaboration possible.
+[url=https://www.nexusmods.com/dragonquestbuilders2/mods/9]Original Mod Manager[/url] | [url=https://github.com/AcTePuKc/DQB2-Mod-Manager]Community GitHub repository[/url]
