@@ -12,7 +12,7 @@ name: Publish verified DQB2 packages to Nexus
         description: Exact file group
         required: true
         type: choice
-        options: [main, keyboard]
+        options: [main]
       mode:
         description: First file or update existing permanent group
         required: true
@@ -37,7 +37,7 @@ jobs:
       fail-fast: false
       max-parallel: 1
       matrix:
-        package: ${{ fromJSON(github.event_name == 'workflow_dispatch' && format('["{0}"]', inputs.package) || '["main","keyboard"]') }}
+        package: ${{ fromJSON(github.event_name == 'workflow_dispatch' && format('["{0}"]', inputs.package) || '["main"]') }}
     env:
       GH_TOKEN: ${{ github.token }}
       RELEASE_TAG: ${{ inputs.release_tag || github.event.release.tag_name }}
@@ -62,6 +62,7 @@ jobs:
           [[ "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-[A-Za-z0-9.-]+)?$ ]]
           git merge-base --is-ancestor "$RELEASE_TAG^{commit}" HEAD
           [[ "$(git show "$RELEASE_TAG:VERSION" | tr -d '\r\n')" == "${RELEASE_TAG#v}" ]]
+          [[ "$PACKAGE" == main ]] || { echo "Keyboard is GitHub-only; Nexus upload refused"; exit 1; }
           case "$PACKAGE" in
             main) stem=Localization; name="$EXPECTED_MAIN_NAME"; file_id="$MAIN_ID"; category=main ;;
             keyboard) stem=Keyboard; name="$KEYBOARD_NAME"; file_id="$KEYBOARD_ID"; category=optional ;;

@@ -41,8 +41,7 @@ Defaults:
 - DQB2 - Bulgarian Localization (main)
 - DQB2 - Bulgarian Cyrillic Keyboard (optional)
 
-Run the Nexus workflow manually in first mode for each missing group; main
-must exist before optional groups. If already uploaded via Nexus UI, skip first
+Run the Nexus workflow manually in first mode only for the main localization group. If already uploaded via Nexus UI, skip first
 mode and verify their permanent file-group IDs. Set NEXUS_BULGARIAN_LOC_FILE_ID and
 NEXUS_BULGARIAN_KEYBOARD_FILE_ID only after
 verifying the IDs in Nexus file management. An upload response ID may be a
@@ -55,3 +54,7 @@ missing groups are skipped. Only the main package changes the Nexus mod version.
 No secrets are provided to PR builds and no first upload is automatic.
 
 The public repository and GitHub's automatically generated source archives replace the separate developer ZIP.
+
+The optional keyboard is distributed through the GitHub release only. Its Nexus upload did not pass the site's initial automated review, so the Nexus workflow is restricted to the main localization. Do not attempt to circumvent a file review.
+
+Before switching packaging technologies, evaluate Briefcase separately and verify the installer and keyboard runtime on Windows; the first beta stays on its already tested PyInstaller build.
