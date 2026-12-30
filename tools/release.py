@@ -49,10 +49,8 @@ def build():
     notices=[("licenses/"+p.name,p) for p in LICENSES]
     main=archive(f"DQB2-Bulgarian-Localization-{v}.zip",[("DQB2-Bulgarian-Setup.exe",setup),("START-HERE.md",ROOT/"README.md"),("NOTICE.md",ROOT/"NOTICE.md")]+main_notices)
     key=archive(f"DQB2-Bulgarian-Keyboard-{v}.zip",[("DQB2-Bulgarian-Keyboard.exe",keyboard),("START-HERE.md",ROOT/"docs/BULGARIAN-KEYBOARD.md")]+notices)
-    sources=["README.md","NOTICE.md","DEVELOPER-BUILD.txt","VERSION","requirements-build.txt","bulgarian-differences.zip","payload.sha256","tools/bulgarian_setup.py","tools/localization_delta.py","tools/inventory_linkdata.py","tools/keyboard_bg_runtime.py","tools/bulgarian_keyboard_launcher.py","tools/release.py","docs/BULGARIAN-KEYBOARD.md"]
-    src=archive(f"DQB2-Bulgarian-Developer-Source-{v}.zip",[(n,ROOT/n) for n in sources]+notices)
-    (OUT/"SHA256SUMS.txt").write_text("".join(f"{sha(p)}  {p.name}\n" for p in (main,key,src)),encoding="ascii")
-    print("Built and verified all three packages.")
+    (OUT/"SHA256SUMS.txt").write_text("".join(f"{sha(p)}  {p.name}\n" for p in (main,key)),encoding="ascii")
+    print("Built and verified both player packages.")
 
 if __name__=="__main__":
     if "--verify-source" in sys.argv: print("Verified payload version",verify_source())

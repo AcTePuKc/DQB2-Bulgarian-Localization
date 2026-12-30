@@ -22,7 +22,7 @@ the exact beta.1 cache; a tested font-compatible successor is planned.
 CI builds all packages and runs the payload self-test with no game installed.
 Review changes in develop and merge through a pull request to main.
 Only after QA and CI, create a version tag on main matching VERSION. The tag
-workflow builds all three archives, verifies the SHA256 inventory and creates
+workflow builds both player archives, verifies the SHA256 inventory and creates
 a GitHub release (prerelease for beta tags). It does not overwrite existing
 releases.
 
@@ -34,18 +34,17 @@ Add repository Actions secrets (never in source files):
 - NEXUS_BULGARIAN_LOC_MOD_ID
 
 Set repository variable NEXUS_PAGE_NAME to the exact translation-page title.
-If main/keyboard/source group names differ from the defaults below, set
-NEXUS_MAIN_FILE_NAME, NEXUS_KEYBOARD_FILE_NAME and NEXUS_SOURCE_FILE_NAME.
+If main/keyboard group names differ from the defaults below, set
+NEXUS_MAIN_FILE_NAME and NEXUS_KEYBOARD_FILE_NAME.
 
 Defaults:
 - DQB2 - Bulgarian Localization (main)
 - DQB2 - Bulgarian Cyrillic Keyboard (optional)
-- DQB2 - Bulgarian Developer Source (optional)
 
 Run the Nexus workflow manually in first mode for each missing group; main
 must exist before optional groups. If already uploaded via Nexus UI, skip first
-mode and verify their permanent file-group IDs. Set NEXUS_BULGARIAN_LOC_FILE_ID,
-NEXUS_BULGARIAN_KEYBOARD_FILE_ID and NEXUS_BULGARIAN_SOURCE_FILE_ID only after
+mode and verify their permanent file-group IDs. Set NEXUS_BULGARIAN_LOC_FILE_ID and
+NEXUS_BULGARIAN_KEYBOARD_FILE_ID only after
 verifying the IDs in Nexus file management. An upload response ID may be a
 version ID, not a permanent group ID. The workflow verifies the destination
 and group before upload. It never changes the original Mod Manager or Life Sim.
@@ -54,3 +53,5 @@ For subsequent releases, set repository variable NEXUS_AUTO_PUBLISH to true
 only when ready. A published release then updates configured groups;
 missing groups are skipped. Only the main package changes the Nexus mod version.
 No secrets are provided to PR builds and no first upload is automatic.
+
+The public repository and GitHub's automatically generated source archives replace the separate developer ZIP.

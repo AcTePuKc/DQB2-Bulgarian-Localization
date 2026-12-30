@@ -55,10 +55,10 @@ jobs:
           python3 - "$version" <<'PY'
           import pathlib,hashlib,sys
           ver=sys.argv[1]; p=pathlib.Path(".")
-          names={f"DQB2-Bulgarian-{stem}-{ver}.zip" for stem in ("Localization","Keyboard","Developer-Source")}
+          names={f"DQB2-Bulgarian-{stem}-{ver}.zip" for stem in ("Localization","Keyboard")}
           assert {x.name for x in p.iterdir()}==names|{"SHA256SUMS.txt"}
           lines=[x.split(maxsplit=1) for x in (p/"SHA256SUMS.txt").read_text().splitlines()]
-          assert len(lines)==3 and {n for _,n in lines}==names
+          assert len(lines)==2 and {n for _,n in lines}==names
           for h,n in lines:assert hashlib.sha256((p/n).read_bytes()).hexdigest()==h
           PY
           if gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
