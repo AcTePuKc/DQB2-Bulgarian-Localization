@@ -83,7 +83,7 @@ Manager и за разрешението за общностното му раз
 
 ## English
 
-**Public beta.2:** Requires DQB2 Mod Manager 0.1.0-beta.6 or a later compatible version with schema 3 language packs. Fine editing and in-game QA have reached Furrowfield and are continuing. Includes gender-aware room names, the wider dialogue box, the localized map mission marker and the animated Bulgarian battle banner. The optional Cyrillic keyboard has been updated for beta.2. RenderDoc is not required.
+**Public beta.2:** Requires DQB2 Mod Manager 0.1.0-beta.6 or a later compatible version with schema 3 language packs. Fine editing and in-game QA have reached Furrowfield and are continuing. Includes gender-aware room names, the wider dialogue box, the localized map mission marker and the animated Bulgarian battle banner. The optional Cyrillic keyboard 0.1.1 checks font compatibility rather than the translation version. RenderDoc is not required.
 
 Windows Steam EU (DQB2_EU.exe, tested 1.7.3d) only. Requires the
 [DQB2 Mod Manager](https://github.com/AcTePuKc/DQB2-Mod-Manager/releases/tag/v0.1.0-beta.6)

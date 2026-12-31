@@ -36,6 +36,7 @@ def archive(name,files):
 
 def build():
     v=verify_source()
+    run([sys.executable,"tools/test_keyboard_compatibility.py"])
     OUT.mkdir(exist_ok=True)
     builddir=ROOT/"build"
     dist=ROOT/"dist"

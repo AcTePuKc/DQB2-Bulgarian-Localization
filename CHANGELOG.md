@@ -9,7 +9,7 @@
 Преведен маркер „МИСИЯ“ на картата и допълнителни скрити надписи в интерфейса.
 Имената на стаите и нивите съгласуват размера и атмосферата по род.
 Премахнати 11 ненужни принудителни пренасяния пред имена на предмети.
-Незадължителната кирилска клавиатура е обновена за beta.2 и остава достъпна в GitHub.
+Незадължителната кирилска клавиатура 0.1.1 вече проверява съвместимостта на шрифта, вместо точната версия на превода. Достъпна е в GitHub.
 
 Преди обновяване инсталирай съвместимия Mod Manager. След създаване на новия пакет го избери във F1 и рестартирай играта.
 
@@ -26,4 +26,4 @@ Added an AI-assisted seven-frame localized battle-start animation.
 Localized the map mission marker and previously hidden interface labels.
 Gender-aware size and ambience labels for rooms and fields.
 Removed 11 unnecessary forced breaks before item names.
-Optional Cyrillic keyboard updated for beta.2; available on GitHub only.
+Optional Cyrillic keyboard 0.1.1 checks font compatibility rather than the translation version; available on GitHub.
