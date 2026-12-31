@@ -12,7 +12,7 @@ name: Publish verified DQB2 packages to Nexus
         description: Exact file group
         required: true
         type: choice
-        options: [main]
+        options: [main, keyboard]
       mode:
         description: First file or update existing permanent group
         required: true
@@ -62,7 +62,9 @@ jobs:
           [[ "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-[A-Za-z0-9.-]+)?$ ]]
           git merge-base --is-ancestor "$RELEASE_TAG^{commit}" HEAD
           [[ "$(git show "$RELEASE_TAG:VERSION" | tr -d '\r\n')" == "${RELEASE_TAG#v}" ]]
-          [[ "$PACKAGE" == main ]] || { echo "Keyboard is GitHub-only; Nexus upload refused"; exit 1; }
+          if [[ "$PACKAGE" == keyboard ]]; then
+            [[ "$GITHUB_EVENT_NAME" == workflow_dispatch && "$UPLOAD_MODE" == update && -n "$KEYBOARD_ID" ]] || { echo "Keyboard updates require a manually approved existing file group"; exit 1; }
+          fi
           case "$PACKAGE" in
             main) stem=Localization; name="$EXPECTED_MAIN_NAME"; file_id="$MAIN_ID"; category=main ;;
             keyboard) stem=Keyboard; name="$KEYBOARD_NAME"; file_id="$KEYBOARD_ID"; category=optional ;;
@@ -77,6 +79,10 @@ jobs:
           [[ "$UPLOAD_MODE" == first && -z "$file_id" || "$UPLOAD_MODE" == update && -n "$file_id" ]]
           version="${RELEASE_TAG#v}"
           archive="DQB2-Bulgarian-$stem-$version.zip"
+          if [[ "$PACKAGE" == keyboard ]]; then
+            version="$(git show "$RELEASE_TAG:tools/bulgarian_keyboard_launcher.py" | sed -n 's/^VERSION="\([0-9][0-9]*\.[0-9][0-9]*\.[0-9][0-9]*\)"$/\1/p')"
+            [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          fi
           gh release view "$RELEASE_TAG" --json isDraft --jq 'if .isDraft then error("draft") else true end'
           mkdir -p release-assets
           gh release download "$RELEASE_TAG" --pattern "$archive" --pattern SHA256SUMS.txt --dir release-assets
