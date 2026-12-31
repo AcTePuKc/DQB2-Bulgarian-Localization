@@ -18,8 +18,10 @@ import zlib
 from inventory_linkdata import extract, RECORD, align
 
 PROFILE = "steam-eu-1-7-3d"
-VERSION = "0.1.0-beta.1"
-PACK_ID = "bulgarian-translation-0-1-0-beta-1"
+VERSION = "0.1.0-beta.2"
+PACK_ID = "bulgarian-translation-0-1-0-beta-2"
+BATTLE_FILE = "battle_banner.bgra"
+BATTLE_SIZE = 22369620
 MAX_RAW = 64 * 1024 * 1024
 MAX_TOTAL = 256 * 1024 * 1024
 IDX = "LINKDATA_PATCH.IDX"
@@ -136,6 +138,25 @@ def create_payload(game, qa, output, progress=print):
     target_idx = (qa / IDX).read_bytes()
     if len(target_idx) != len(patch_idx):
         raise ValueError("QA index length mismatch")
+    # QA package is a locally validated schema-3 cache; do not copy its
+    # original archives into the distributable ZIP.
+    plain(qa / "manifest.json")
+    plain(qa / BATTLE_FILE)
+    qa_meta = json.loads((qa / "manifest.json").read_text(encoding="utf-8"), object_pairs_hook=reject_duplicate_keys)
+    if qa_meta.get("schema") != 3 or qa_meta.get("profile") != PROFILE:
+        raise ValueError("Expected verified schema-3 QA cache")
+    for name, key in ((IDX, "idx"), (BIN, "bin")):
+        if qa_meta[key] != {"size": (qa/name).stat().st_size, "sha256": sha_file(qa/name)}:
+            raise ValueError("QA archive integrity mismatch")
+    rooms = qa_meta["room_labels"]
+    validate_rooms(rooms)
+    battle = qa_meta["battle_banner"]
+    validate_battle(battle)
+    if (qa/BATTLE_FILE).stat().st_size != BATTLE_SIZE:
+        raise ValueError("Incorrect QA banner size")
+    banner = (qa/BATTLE_FILE).read_bytes()
+    if digest(banner) != battle["sha256"]:
+        raise ValueError("QA banner integrity mismatch")
     changes = []
     raw_total = 0
     with (game / BASE_BIN).open("rb") as base, (game / BIN).open("rb") as patch, (qa / BIN).open("rb") as target, zipfile.ZipFile(output, "x", compresslevel=9) as z:
@@ -168,8 +189,10 @@ def create_payload(game, qa, output, progress=print):
                 "target_sha256": digest(changed), "delta_sha256": digest(delta),
                 "cap": cap,
             })
-        metadata = {"schema": 1, "profile": PROFILE, "version": VERSION,
-                    "pack_id": PACK_ID, "stock": STOCK, "resources": changes}
+        zip_write(z, BATTLE_FILE, banner)
+        metadata = {"schema": 2, "profile": PROFILE, "version": VERSION,
+                    "pack_id": PACK_ID, "stock": STOCK, "resources": changes,
+                    "room_labels": rooms, "battle_banner": battle}
         zip_write(z, "manifest.json", json.dumps(metadata, separators=(",", ":")).encode())
     progress(f"Created resource differences only: {len(changes)} resources, {output.stat().st_size:,} bytes.")
     return metadata
@@ -188,9 +211,32 @@ def valid_hash(h):
     return isinstance(h, str) and len(h) == 64 and all(c in "0123456789abcdef" for c in h)
 
 
+def validate_rooms(rooms):
+    if not isinstance(rooms,dict) or set(rooms) != {"encoding","sizes","ambience","field_gender"} or rooms["encoding"] != "eu-carrier-v1" or rooms["field_gender"] not in ("M","F","N"):
+        raise ValueError("Invalid room metadata")
+    for group, names in (("sizes", {"tiny","small","large","enormous"}), ("ambience", {"cute","cool","natural","flamboyant","cheeky"})):
+        bank = rooms[group]
+        if not isinstance(bank,dict) or set(bank) != names:
+            raise ValueError("Invalid room bank")
+        for forms in bank.values():
+            if not isinstance(forms,dict) or set(forms) != {"M","F","N"}:
+                raise ValueError("Invalid room grammar")
+            for word in forms.values():
+                if not isinstance(word,str) or not 2 <= len(word.encode("utf-8")) <= 31 or len(word)>17 or not word.endswith(" ") or word.startswith(" ") or "  " in word:
+                    raise ValueError("Invalid room descriptor")
+                for c in word:
+                    if not ("a"<=c<="z" or "A"<=c<="Z" or c==" " or 0xc0<=ord(c)<=0xff and ord(c) not in (0xd7,0xf7) or ord(c) in (0x152,0x153,0x2103,0x2606,0x2665,0x266b,0x25cb)):
+                        raise ValueError("Unsupported room descriptor character")
+
+
+def validate_battle(battle):
+    if not isinstance(battle,dict) or set(battle)!={"size","sha256"} or type(battle["size"]) is not int or battle["size"]!=BATTLE_SIZE or not valid_hash(battle["sha256"]):
+        raise ValueError("Invalid battle banner metadata")
+
+
 def load_payload(z):
     infos = z.infolist()
-    if not 1 < len(infos) <= 10001 or len({i.filename for i in infos}) != len(infos):
+    if not 1 < len(infos) <= 10002 or len({i.filename for i in infos}) != len(infos):
         raise ValueError("Invalid payload inventory")
     if any((i.external_attr >> 16) & 0o170000 == 0o120000 or i.is_dir() or PurePosixPath(i.filename).is_absolute() or ".." in PurePosixPath(i.filename).parts or "\\" in i.filename or ":" in i.filename for i in infos):
         raise ValueError("Invalid payload member")
@@ -198,9 +244,13 @@ def load_payload(z):
     if m.file_size > 8 * 1024 * 1024:
         raise ValueError("Payload manifest too large")
     j = json.loads(z.read(m), object_pairs_hook=reject_duplicate_keys)
-    if set(j) != {"schema","profile","version","pack_id","stock","resources"} or j["schema"] != 1 or j["profile"] != PROFILE or j["version"] != VERSION or j["pack_id"] != PACK_ID or j["stock"] != STOCK or not isinstance(j["resources"],list):
+    if set(j) != {"schema","profile","version","pack_id","stock","resources","room_labels","battle_banner"} or j["schema"] != 2 or j["profile"] != PROFILE or j["version"] != VERSION or j["pack_id"] != PACK_ID or j["stock"] != STOCK or not isinstance(j["resources"],list):
         raise ValueError("Unsupported payload identity")
-    expected = {"manifest.json"}
+    validate_rooms(j["room_labels"])
+    validate_battle(j["battle_banner"])
+    if z.getinfo(BATTLE_FILE).file_size!=BATTLE_SIZE or digest(z.read(BATTLE_FILE))!=j["battle_banner"]["sha256"]:
+        raise ValueError("Corrupt battle banner")
+    expected = {"manifest.json",BATTLE_FILE}
     prior = -1
     total = 0
     for e in j["resources"]:
@@ -245,6 +295,10 @@ def build_cache(game, payload, cache_root, progress=print):
         idx = bytearray(patch_idx)
         with zipfile.ZipFile(payload) as z:
             data = load_payload(z)
+            with (stage/BATTLE_FILE).open("xb") as banner:
+                banner.write(z.read(BATTLE_FILE));banner.flush();os.fsync(banner.fileno())
+            if sha_file(stage/BATTLE_FILE)!=data["battle_banner"]["sha256"]:
+                raise ValueError("Battle banner write verification failed")
             with (game / BASE_BIN).open("rb") as base, (game / BIN).open("rb") as patch, (stage / BIN).open("xb") as out:
                 shutil.copyfileobj(patch, out, 1024*1024)
                 for count, e in enumerate(data["resources"],1):
@@ -288,10 +342,11 @@ def build_cache(game, payload, cache_root, progress=print):
         if sha_file(game / BIN)!=STOCK[BIN] or sha_file(game / IDX)!=STOCK[IDX]:
             raise ValueError("Original archives changed during build")
         manifest = {
-            "schema": 1, "type": "language", "id": PACK_ID, "name": "Bulgarian localization",
+            "schema": 3, "type": "language", "id": PACK_ID, "name": "Bulgarian localization",
             "locale": "bg", "version": VERSION, "profile": PROFILE, "restart_required": True,
             "idx": {"size": (stage/IDX).stat().st_size,"sha256":sha_file(stage/IDX)},
             "bin": {"size": (stage/BIN).stat().st_size,"sha256":sha_file(stage/BIN)},
+            "room_labels": data["room_labels"], "battle_banner": data["battle_banner"],
         }
         (stage/"manifest.json").write_text(json.dumps(manifest,indent=2)+"\n",encoding="utf-8")
         if final.exists():raise FileExistsError("Destination was created concurrently")

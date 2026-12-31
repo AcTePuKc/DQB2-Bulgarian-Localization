@@ -55,6 +55,6 @@ No secrets are provided to PR builds and no first upload is automatic.
 
 The public repository and GitHub's automatically generated source archives replace the separate developer ZIP.
 
-The optional keyboard is distributed through the GitHub release only. Its Nexus upload did not pass the site's initial automated review, so the Nexus workflow is restricted to the main localization. Do not attempt to circumvent a file review.
+The optional keyboard is available through GitHub. Automatic Nexus publication always updates only the main localization. The first keyboard version did not pass automated review; a new, genuinely revised keyboard may be submitted for normal review only by explicit manual dispatch in update mode to its existing verified file group. Do not bypass scanning, create duplicate groups or retry a rejected submission. The keyboard has its own version and never changes the translation page version.
 
 Before switching packaging technologies, evaluate Briefcase separately and verify the installer and keyboard runtime on Windows; the first beta stays on its already tested PyInstaller build.
