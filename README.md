@@ -1,28 +1,34 @@
-# Dragon Quest Builders 2 — Българска локализация 0.1.0-beta.1
+# Dragon Quest Builders 2 — Българска локализация 0.1.0-beta.2
+
+Втора публична бета. Фината редакция и проверката в играта достигнаха Браздополие и продължават. Не всички по-късни сюжетни сцени са проверени. Изисква DQB2 Mod Manager 0.1.0-beta.6 (или по-нова съвместима версия).
+
 
 ## Инсталиране
 
 Изисквания: оригиналната Steam версия за Windows, провереният европейски
-DQB2_EU.exe (1.7.3d), и [DQB2 Mod Manager](https://github.com/AcTePuKc/DQB2-Mod-Manager/releases)
-с поддръжка на езикови пакети.
+DQB2_EU.exe (1.7.3d), и [DQB2 Mod Manager](https://github.com/AcTePuKc/DQB2-Mod-Manager/releases/tag/v0.1.0-beta.6)
+с поддръжка на езикови пакети schema 3 (beta.6 или по-нова съвместима версия).
 
 1. Инсталирай Mod Manager според неговите инструкции. Не заменяй друг
    dinput8.dll, без да направиш резервно копие.
-2. Затвори играта. Разархивирай българския ZIP и стартирай
-   **DQB2-Bulgarian-Setup.exe**. Избери папката на играта (Steam >
-   Manage > Browse local files) и натисни „Създай българския пакет“.
-3. След успешната проверка стартирай играта нормално през Steam.
-   Отвори Mod Manager (F1), включи Bulgarian localization от езиковите
-   пакети, затвори играта и я стартирай отново.
-4. На следващото стартиране играта трябва да е на български.
-   Българският превод на самия Mod Manager и други модове е отделен,
-   незадължителен пакет с JSON файлове.
+2. Затвори играта, разархивирай българския ZIP и стартирай
+   **DQB2-Bulgarian-Setup.exe**.
+3. Избери папката на играта (Steam > Manage > Browse local files)
+   и натисни „Създай българския пакет“.
+4. Стартирай играта през Steam, отвори Mod Manager (F1), включи
+   Bulgarian localization от езиковите пакети и затвори играта напълно.
+5. Стартирай играта отново през Steam. Играта вече трябва да е на български.
+
+За въвеждане на имена на кирилица вместо стъпка 5 стартирай
+**DQB2-Bulgarian-Keyboard.exe** от отделния незадължителен пакет.
+Виж [инструкциите за кирилската клавиатура](docs/BULGARIAN-KEYBOARD.md).
+Българският превод на самия Mod Manager и други модове е незадължителен.
 
 Инсталаторът е самостоятелен. Не са нужни инсталирани Python, PowerShell,
 допълнителен стартер или промяна на EXE файла на играта. Не се извършва
 никаква автоматична активация или мрежово изтегляне. Оригиналните
 LINKDATA файлове и записите не се презаписват. Създава се отделен,
-проверен кеш от файловете на самия играч. Осигури около 150 MB свободно
+проверен кеш от файловете на самия играч. Осигури около 200 MB свободно
 място плюс място за разархивиране на инсталатора.
 
 Ако инсталацията откаже заради несъвместима версия или променени оригинални
@@ -34,7 +40,7 @@ LINKDATA файлове и записите не се презаписват. С
 ## Премахване
 
 Изключи езиковия пакет, затвори играта и премахни само:
-`mods/localization-cache/bulgarian-translation-0-1-0-beta-1`.
+`mods/localization-cache/bulgarian-translation-0-1-0-beta-2`.
 След рестарт ще се използват оригиналните файлове. Не премахвай
 оригиналните LINKDATA архиви или личните си записи. Имена, въведени на
 кирилица при локализирана игра, могат да се виждат като други глифове
@@ -42,14 +48,14 @@ LINKDATA файлове и записите не се презаписват. С
 
 ## Обхват и ограничения
 
-Това е първата публична тестова версия, не окончателен превод.
-Обработени са 46 153 текстови полета, включително 19 нарочно запазени
-маркера. Направени са 5 777 редакции в 3 551 различни полета.
+Това е втората публична тестова версия, не окончателен превод.
+Обработени са 46 155 текстови полета, включително 19 нарочно запазени
+маркера. Направени са 6 059 редакции в 3 788 различни полета.
 Кирилската система използва 62 глифа (44 преработени и 18 използвани
 повторно); променени са 28 текстурни ресурса и един ресурс за оформлението.
 Диалоговият прозорец и динамичните надписи са адаптирани за български.
-Инсталаторът възстановява 4 314 променени ресурса и запазва
-87 598 непроменени записа на индекса.
+Инсталаторът възстановява 4 315 променени ресурса и запазва
+87 597 непроменени записа на индекса.
 
 Проверени са архивите, шрифтовете, интерфейсът, ранните сюжетни сцени
 и избрани механики. Все още се преглеждат диалозите, граматиката около
@@ -67,33 +73,50 @@ Manager и за разрешението за общностното му раз
 и нейните ресурси остават собственост на съответните правоносители.
 Пакетът не включва оригинални или готови преработени LINKDATA архиви.
 
+## Бъдещо развитие
+
+В момента работата по локализацията се извършва предимно с помощта на ИИ — от търсенето и редактирането на текстовете до проверките и подготовката на пакетите, с човешка редакция и тестване в играта. Визуален редактор би улеснил преводачите, които предпочитат да работят ръчно. Ако някой желае да разработи такъв инструмент или да допринесе за него, с радост бихме си сътрудничили.
+
 ---
+
+[Changelog / Промени](CHANGELOG.md)
 
 ## English
 
+**Public beta.2:** Requires DQB2 Mod Manager 0.1.0-beta.6 or a later compatible version with schema 3 language packs. Fine editing and in-game QA have reached Furrowfield and are continuing. Includes gender-aware room names, the wider dialogue box, the localized map mission marker and the animated Bulgarian battle banner. The optional Cyrillic keyboard has been updated for beta.2. RenderDoc is not required.
+
 Windows Steam EU (DQB2_EU.exe, tested 1.7.3d) only. Requires the
-[DQB2 Mod Manager](https://github.com/AcTePuKc/DQB2-Mod-Manager/releases)
-with independent language package support. Install the manager, close
-the game, extract this ZIP and run DQB2-Bulgarian-Setup.exe. Select the
-game directory, generate the local cache, start the game, enable Bulgarian
-localization in F1, then exit and start again.
+[DQB2 Mod Manager](https://github.com/AcTePuKc/DQB2-Mod-Manager/releases/tag/v0.1.0-beta.6)
+with schema 3 language package support (beta.6 or later compatible).
+
+1. Install DQB2 Mod Manager.
+2. Close the game, extract the Bulgarian localization ZIP and run
+   **DQB2-Bulgarian-Setup.exe**.
+3. Select the game directory and create the local language cache.
+4. Launch the game through Steam, open Mod Manager (F1), enable
+   Bulgarian localization, and completely close the game.
+5. Launch the game again through Steam. The game should now be in Bulgarian.
+
+For Cyrillic name entry, run **DQB2-Bulgarian-Keyboard.exe** from the optional
+keyboard package instead of step 5. See the
+[dedicated keyboard instructions](docs/BULGARIAN-KEYBOARD.md).
 
 This standalone installer does not need an installed Python or change the
 game executable, original archives, saves, or startup selection. It
 reconstructs the translated cache from your own verified game files and
-a resource-difference payload. Around 150 MB of free space is needed
+a resource-difference payload. Around 200 MB of free space is needed
 for the cache plus temporary installer extraction. No original or
 prebuilt replacement game archive is distributed.
 
 For removal, disable the language package, close the game, and delete
-only mods/localization-cache/bulgarian-translation-0-1-0-beta-1.
+only mods/localization-cache/bulgarian-translation-0-1-0-beta-2.
 Never delete the original game archives or saves. Bulgarian player names
 may display as substitute glyphs when returning to the original language.
 
-Beta scope: 46,153 localized/processed fields, 5,777 revisions across
-3,551 distinct fields, 62 glyph mappings (44 modified), 28 texture
-resources and one layout resource. 4,314 modified resources reconstruct
-exactly; 87,598 unchanged index records remain unchanged. Menus, early
+Beta scope: 46,155 localized/processed fields, 6,059 revisions across
+3,788 distinct fields, 62 glyph mappings (44 modified), 28 texture
+resources and one layout resource. 4,315 modified resources reconstruct
+exactly; 87,597 unchanged index records remain unchanged. Menus, early
 story and representative mechanics have been tested; later-game QA,
 dynamic grammar and some embedded labels remain in progress.
 Other executable editions and platforms are not supported.
@@ -101,6 +124,10 @@ Other executable editions and platforms are not supported.
 Thanks to jerue963410Ai for the original MIT-licensed Mod Manager SDK.
 Installer runtime license notices are included. The original game and its
 assets belong to their respective rights holders.
+
+## Future development
+
+Our current localization workflow is primarily AI-assisted, from searching and editing text to validation and packaging, with human review and in-game testing. A visual editor would make the process more accessible to translators who prefer working manually. Anyone interested in developing or contributing to such a tool is welcome to join us.
 
 ## Optional Cyrillic keyboard and developer workflow
 

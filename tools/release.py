@@ -1,7 +1,7 @@
 """Build self-contained Windows release archives from the reviewed delta."""
 from pathlib import Path
 import hashlib, json, os, re, subprocess, sys, zipfile
-from localization_delta import load_payload, VERSION
+from localization_delta import load_payload, VERSION, BATTLE_FILE
 
 ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/"out"
@@ -17,7 +17,7 @@ def verify_source():
     with zipfile.ZipFile(PAYLOAD) as z:
         m=load_payload(z)
         assert z.testzip() is None
-        assert set(z.namelist())=={"manifest.json"}|{f"resources/{x['index']:06d}.xor" for x in m["resources"]}
+        assert set(z.namelist())=={"manifest.json",BATTLE_FILE}|{f"resources/{x['index']:06d}.xor" for x in m["resources"]}
     return v
 
 def run(args):

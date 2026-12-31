@@ -1,9 +1,9 @@
-# Незадължителна кирилска клавиатура | 0.1.0-beta.1
+# Незадължителна кирилска клавиатура | 0.1.0-beta.2
 
 Помощникът е необходим само когато искаш да въведеш име на кирилица.
 За обикновена игра с българския превод го пропусни.
 
-1. Инсталирай DQB2 Mod Manager и българската локализация 0.1.0-beta.1.
+1. Инсталирай DQB2 Mod Manager и българската локализация 0.1.0-beta.2.
 2. Стартирай играта нормално от Steam, включи българския пакет от F1
    и затвори играта напълно.
 3. Разархивирай този пакет и стартирай DQB2-Bulgarian-Keyboard.exe.
@@ -25,7 +25,7 @@
 ## English
 
 Optional Cyrillic on-screen keyboard helper for Bulgarian localization
-0.1.0-beta.1. Ordinary gameplay does not require it. Install the loader
+0.1.0-beta.2. Ordinary gameplay does not require it. Install the loader
 and exact translation version, launch normally, enable the Bulgarian
 package in F1, then completely close the game. Extract and run
 DQB2-Bulgarian-Keyboard.exe. It launches the verified Steam EU game and
