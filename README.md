@@ -20,7 +20,7 @@ DQB2_EU.exe (1.7.3d), и [DQB2 Mod Manager](https://github.com/AcTePuKc/DQB2-Mod
 5. Стартирай играта отново през Steam. Играта вече трябва да е на български.
 
 За въвеждане на имена на кирилица вместо стъпка 5 стартирай
-**DQB2-Bulgarian-Keyboard.exe** от отделния незадължителен пакет.
+**DQB2-Bulgarian-Keyboard.exe** от [отделния незадължителен пакет (0.1.1)](https://github.com/AcTePuKc/DQB2-Bulgarian-Localization/releases/tag/keyboard-v0.1.1).
 Виж [инструкциите за кирилската клавиатура](docs/BULGARIAN-KEYBOARD.md).
 Българският превод на самия Mod Manager и други модове е незадължителен.
 
@@ -83,7 +83,7 @@ Manager и за разрешението за общностното му раз
 
 ## English
 
-**Public beta.2:** Requires DQB2 Mod Manager 0.1.0-beta.6 or a later compatible version with schema 3 language packs. Fine editing and in-game QA have covered Furrowfield through the end of its story chapter and the return to the Isle of Awakening; QA continues. Includes gender-aware room names, the wider dialogue box, the localized map mission marker and the animated Bulgarian battle banner. The optional Cyrillic keyboard 0.1.1 checks font compatibility rather than the translation version. RenderDoc is not required.
+**Public beta.3:** Requires DQB2 Mod Manager 0.1.0-beta.6 or a later compatible version with schema 3 language packs. Fine editing and in-game QA have covered Furrowfield through the end of its story chapter and the return to the Isle of Awakening; QA continues. Includes gender-aware room names, the wider dialogue box, the localized map mission marker and the animated Bulgarian battle banner. The optional Cyrillic keyboard 0.1.1 checks font compatibility rather than the translation version. RenderDoc is not required.
 
 Windows Steam EU (DQB2_EU.exe, tested 1.7.3d) only. Requires the
 [DQB2 Mod Manager](https://github.com/AcTePuKc/DQB2-Mod-Manager/releases/tag/v0.1.0-beta.6)
@@ -98,7 +98,7 @@ with schema 3 language package support (beta.6 or later compatible).
 5. Launch the game again through Steam. The game should now be in Bulgarian.
 
 For Cyrillic name entry, run **DQB2-Bulgarian-Keyboard.exe** from the optional
-keyboard package instead of step 5. See the
+[keyboard package (0.1.1)](https://github.com/AcTePuKc/DQB2-Bulgarian-Localization/releases/tag/keyboard-v0.1.1) instead of step 5. See the
 [dedicated keyboard instructions](docs/BULGARIAN-KEYBOARD.md).
 
 This standalone installer does not need an installed Python or change the

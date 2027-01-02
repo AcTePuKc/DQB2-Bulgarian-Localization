@@ -1,7 +1,7 @@
 name: Build tagged Windows release
 "on":
   push:
-    tags: ['v*']
+    tags: ['v*', 'keyboard-v*']
 permissions:
   contents: read
 concurrency:
@@ -19,8 +19,6 @@ jobs:
       - name: Verify tag is a reviewed main revision
         shell: pwsh
         run: |
-          $version=(Get-Content VERSION -Raw).Trim()
-          if ($env:GITHUB_REF_NAME -ne "v$version") {throw "Tag and VERSION differ"}
           git merge-base --is-ancestor HEAD origin/main
           if ($LASTEXITCODE -ne 0) {throw "Tag is not on main"}
       - uses: actions/setup-python@v6
@@ -28,7 +26,40 @@ jobs:
           python-version: '3.13.3'
       - run: python tools/audit_source.py
       - run: python -m pip install -r requirements-build.txt
-      - run: python tools/release.py
+      - name: Build selected release package
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: pwsh
+        run: |
+          if ($env:GITHUB_REF_NAME -like 'keyboard-v*') {
+            $version=python tools/release.py --keyboard-version
+            if ($LASTEXITCODE -ne 0 -or $env:GITHUB_REF_NAME -ne "keyboard-v$version") {throw "Keyboard tag and version differ"}
+            if ($version -eq '0.1.1') {
+              # One-time migration: retain the exact already published 0.1.1 binary.
+              git diff --exit-code v0.1.0-beta.3 HEAD -- tools/bulgarian_keyboard_launcher.py requirements-build.txt licenses docs/BULGARIAN-KEYBOARD.md
+              if ($LASTEXITCODE -ne 0) {throw "Keyboard source changed without a version bump"}
+              python tools/release.py --verify-source
+              if ($LASTEXITCODE -ne 0) {throw "Payload check failed"}
+              python tools/test_keyboard_compatibility.py
+              if ($LASTEXITCODE -ne 0) {throw "Keyboard compatibility check failed"}
+              $old='DQB2-Bulgarian-Keyboard-0.1.0-beta.3.zip'
+              $new='DQB2-Bulgarian-Keyboard-0.1.1.zip'
+              $hash='16104f4d4faae254561993a7cd983603da12c8e8271a32907ebbb79b936d20d2'
+              gh release download v0.1.0-beta.3 --repo "$env:GITHUB_REPOSITORY" --pattern "$old" --dir old-keyboard
+              if ($LASTEXITCODE -ne 0) {throw "Existing keyboard download failed"}
+              if ((Get-FileHash "old-keyboard/$old" -Algorithm SHA256).Hash.ToLowerInvariant() -ne $hash) {throw "Existing keyboard digest mismatch"}
+              New-Item -ItemType Directory -Path out -ErrorAction Stop | Out-Null
+              Copy-Item "old-keyboard/$old" "out/$new" -ErrorAction Stop
+              "$hash  $new" | Set-Content -Encoding ascii "out/SHA256SUMS.txt"
+            } else {
+              python tools/release.py --package keyboard
+            }
+          } else {
+            $version=(Get-Content VERSION -Raw).Trim()
+            if ($env:GITHUB_REF_NAME -ne "v$version") {throw "Tag and VERSION differ"}
+            python tools/release.py --package localization
+          }
+          if ($LASTEXITCODE -ne 0) {throw "Package build failed"}
       - uses: actions/upload-artifact@v4
         with:
           name: tagged-release
@@ -49,27 +80,30 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          version="${GITHUB_REF_NAME#v}"
-          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[A-Za-z0-9.-]+)?$ ]]
+          if [[ "$GITHUB_REF_NAME" =~ ^keyboard-v([0-9]+\.[0-9]+\.[0-9]+)$ ]]; then
+            version="${BASH_REMATCH[1]}"; stem=Keyboard
+          elif [[ "$GITHUB_REF_NAME" =~ ^v([0-9]+\.[0-9]+\.[0-9]+(-[A-Za-z0-9.-]+)?)$ ]]; then
+            version="${BASH_REMATCH[1]}"; stem=Localization
+          else exit 1; fi
           cd release-assets
-          python3 - "$version" <<'PY'
+          python3 - "$version" "$stem" <<'PY'
           import pathlib,hashlib,sys
-          ver=sys.argv[1]; p=pathlib.Path(".")
-          names={f"DQB2-Bulgarian-{stem}-{ver}.zip" for stem in ("Localization","Keyboard")}
+          ver,stem=sys.argv[1:]; p=pathlib.Path(".")
+          names={f"DQB2-Bulgarian-{stem}-{ver}.zip"}
           assert {x.name for x in p.iterdir()}==names|{"SHA256SUMS.txt"}
           lines=[x.split(maxsplit=1) for x in (p/"SHA256SUMS.txt").read_text().splitlines()]
-          assert len(lines)==2 and {n for _,n in lines}==names
+          assert len(lines)==1 and {n for _,n in lines}==names
           for h,n in lines:assert hashlib.sha256((p/n).read_bytes()).hexdigest()==h
           PY
           if gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             echo "Existing release will not be overwritten"; exit 1
           fi
           flags=()
-          if [[ "$version" == *-* ]]; then flags+=(--prerelease --latest=false); fi
+          if [[ "$stem" == Keyboard ]]; then flags+=(--latest=false); elif [[ "$version" == *-* ]]; then flags+=(--prerelease --latest=false); fi
           gh release create "$GITHUB_REF_NAME" ./*.zip SHA256SUMS.txt --repo "$GITHUB_REPOSITORY" --verify-tag --title "$GITHUB_REF_NAME" --generate-notes "${flags[@]}"
   nexus:
     needs: release
-    if: ${{ vars.NEXUS_AUTO_PUBLISH == 'true' }}
+    if: ${{ startsWith(github.ref_name, 'v') && vars.NEXUS_AUTO_PUBLISH == 'true' }}
     uses: ./.github/workflows/nexus.yml
     with:
       release_tag: ${{ github.ref_name }}
