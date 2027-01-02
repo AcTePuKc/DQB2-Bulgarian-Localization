@@ -48,7 +48,7 @@ version ID, not a permanent group ID. The workflow verifies the destination
 and group before upload. It never changes the original Mod Manager or Life Sim.
 
 For subsequent releases, set repository variable NEXUS_AUTO_PUBLISH to true
-only when ready. A published release then updates configured groups;
+only when ready. A published release then updates configured groups and archives the previous version of the updated file group;
 missing groups are skipped. Only the main package changes the Nexus mod version.
 No secrets are provided to PR builds and no first upload is automatic.
 
