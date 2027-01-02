@@ -127,5 +127,5 @@ jobs:
           display_name: ${{ steps.route.outputs.name }}
           description: GitHub release ${{ env.RELEASE_TAG }}
           category: ${{ steps.route.outputs.category }}
-          archive_existing_version: false
+          archive_existing_version: true
           update_mod_version: ${{ matrix.package == 'main' }}
