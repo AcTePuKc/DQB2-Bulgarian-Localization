@@ -1,6 +1,6 @@
-# Dragon Quest Builders 2 — Българска локализация 0.1.0-beta.2
+# Dragon Quest Builders 2 — Българска локализация 0.1.0-beta.3
 
-Втора публична бета. Фината редакция и проверката в играта достигнаха Браздополие и продължават. Не всички по-късни сюжетни сцени са проверени. Изисква DQB2 Mod Manager 0.1.0-beta.6 (или по-нова съвместима версия).
+Трета публична бета. Фината редакция и проверката в играта обхванаха Браздополие до края на сюжетната глава и завръщането на Острова на пробуждането. Проверката продължава. Изисква DQB2 Mod Manager 0.1.0-beta.6 (или по-нова съвместима версия).
 
 
 ## Инсталиране
@@ -40,7 +40,7 @@ LINKDATA файлове и записите не се презаписват. С
 ## Премахване
 
 Изключи езиковия пакет, затвори играта и премахни само:
-`mods/localization-cache/bulgarian-translation-0-1-0-beta-2`.
+`mods/localization-cache/bulgarian-translation-0-1-0-beta-3`.
 След рестарт ще се използват оригиналните файлове. Не премахвай
 оригиналните LINKDATA архиви или личните си записи. Имена, въведени на
 кирилица при локализирана игра, могат да се виждат като други глифове
@@ -48,9 +48,9 @@ LINKDATA файлове и записите не се презаписват. С
 
 ## Обхват и ограничения
 
-Това е втората публична тестова версия, не окончателен превод.
+Това е третата публична тестова версия, не окончателен превод.
 Обработени са 46 155 текстови полета, включително 19 нарочно запазени
-маркера. Направени са 6 059 редакции в 3 788 различни полета.
+маркера. Направени са 6 760 редакции в 4 352 различни полета.
 Кирилската система използва 62 глифа (44 преработени и 18 използвани
 повторно); променени са 28 текстурни ресурса и един ресурс за оформлението.
 Диалоговият прозорец и динамичните надписи са адаптирани за български.
@@ -83,7 +83,7 @@ Manager и за разрешението за общностното му раз
 
 ## English
 
-**Public beta.2:** Requires DQB2 Mod Manager 0.1.0-beta.6 or a later compatible version with schema 3 language packs. Fine editing and in-game QA have reached Furrowfield and are continuing. Includes gender-aware room names, the wider dialogue box, the localized map mission marker and the animated Bulgarian battle banner. The optional Cyrillic keyboard 0.1.1 checks font compatibility rather than the translation version. RenderDoc is not required.
+**Public beta.2:** Requires DQB2 Mod Manager 0.1.0-beta.6 or a later compatible version with schema 3 language packs. Fine editing and in-game QA have covered Furrowfield through the end of its story chapter and the return to the Isle of Awakening; QA continues. Includes gender-aware room names, the wider dialogue box, the localized map mission marker and the animated Bulgarian battle banner. The optional Cyrillic keyboard 0.1.1 checks font compatibility rather than the translation version. RenderDoc is not required.
 
 Windows Steam EU (DQB2_EU.exe, tested 1.7.3d) only. Requires the
 [DQB2 Mod Manager](https://github.com/AcTePuKc/DQB2-Mod-Manager/releases/tag/v0.1.0-beta.6)
@@ -109,12 +109,12 @@ for the cache plus temporary installer extraction. No original or
 prebuilt replacement game archive is distributed.
 
 For removal, disable the language package, close the game, and delete
-only mods/localization-cache/bulgarian-translation-0-1-0-beta-2.
+only mods/localization-cache/bulgarian-translation-0-1-0-beta-3.
 Never delete the original game archives or saves. Bulgarian player names
 may display as substitute glyphs when returning to the original language.
 
-Beta scope: 46,155 localized/processed fields, 6,059 revisions across
-3,788 distinct fields, 62 glyph mappings (44 modified), 28 texture
+Beta scope: 46,155 localized/processed fields, 6,760 revisions across
+4,352 distinct fields, 62 glyph mappings (44 modified), 28 texture
 resources and one layout resource. 4,315 modified resources reconstruct
 exactly; 87,597 unchanged index records remain unchanged. Menus, early
 story and representative mechanics have been tested; later-game QA,

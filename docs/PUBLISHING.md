@@ -14,8 +14,7 @@ Keep original/translated complete archives, raw extraction databases,
 screenshots, private QA evidence and saves outside Git. Never commit game
 archives or secrets. Update the release version constants, payload manifest and
 payload.sha256 together. Verify the rebuilt output against the actual QA cache
-before committing the new payload. For beta.1 the keyboard requires
-the exact beta.1 cache; a tested font-compatible successor is planned.
+before committing the new payload. Keyboard 0.1.1 checks the compatible font rather than the exact translation version. Verify it for each new payload.
 
 ## GitHub build and release
 

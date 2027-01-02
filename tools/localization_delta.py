@@ -18,8 +18,8 @@ import zlib
 from inventory_linkdata import extract, RECORD, align
 
 PROFILE = "steam-eu-1-7-3d"
-VERSION = "0.1.0-beta.2"
-PACK_ID = "bulgarian-translation-0-1-0-beta-2"
+VERSION = "0.1.0-beta.3"
+PACK_ID = "bulgarian-translation-0-1-0-beta-3"
 BATTLE_FILE = "battle_banner.bgra"
 BATTLE_SIZE = 22369620
 MAX_RAW = 64 * 1024 * 1024

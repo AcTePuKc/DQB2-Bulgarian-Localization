@@ -16,7 +16,7 @@ class Compatibility(unittest.TestCase):
             for n in stock:(game/n).write_bytes(n.encode())
             (game/"dinput8.dll").write_bytes(b"synthetic")
             with patch.multiple(k,STOCK=stock,FONT_SIZE=len(font),FONT_SHA=sha(font)):
-                for version in ("0.1.0-beta.1","0.1.0-beta.2","9.9.9-beta.999"):
+                for version in ("0.1.0-beta.1","0.1.0-beta.2","0.1.0-beta.3","9.9.9-beta.999"):
                     pack="bulgarian-translation-"+version.replace(".","-")
                     cache=root/pack;cache.mkdir()
                     idx=bytearray(k.IDX_SIZE);RECORD.pack_into(idx,k.FONT_INDEX*RECORD.size,0,len(font),len(font),0)
