@@ -18,12 +18,24 @@ before committing the new payload. Keyboard 0.1.1 checks the compatible font rat
 
 ## GitHub build and release
 
-CI builds all packages and runs the payload self-test with no game installed.
-Review changes in develop and merge through a pull request to main.
-Only after QA and CI, create a version tag on main matching VERSION. The tag
-workflow builds both player archives, verifies the SHA256 inventory and creates
-a GitHub release (prerelease for beta tags). It does not overwrite existing
-releases.
+CI builds both packages and runs the payload self-test and keyboard compatibility
+tests with no game installed. Review changes in develop and merge through a pull
+request to main.
+
+Only after QA and CI, create a translation tag on reviewed main matching
+VERSION (for example v0.1.0-beta.4). That tag publishes only the localization
+archive and its SHA256 inventory, as a prerelease for beta tags.
+
+The keyboard is independently versioned in tools/bulgarian_keyboard_launcher.py.
+For a genuinely changed keyboard, update its version and documentation, test
+compatibility, merge through main, then create keyboard-vX.Y.Z matching that
+version. That tag publishes only DQB2-Bulgarian-Keyboard-X.Y.Z.zip and its
+SHA256 inventory. Update the keyboard download link in README when changing
+the keyboard version. Keyboard releases never become the repository's latest
+release and never automatically upload to Nexus. Neither tag route overwrites
+an existing release. Older releases remain intact. The initial keyboard-v0.1.1
+release promotes the existing beta.3 keyboard ZIP byte-for-byte, under the
+independent filename, after checking its pinned digest and unchanged sources.
 
 ## First Nexus upload and later updates
 
@@ -48,12 +60,12 @@ version ID, not a permanent group ID. The workflow verifies the destination
 and group before upload. It never changes the original Mod Manager or Life Sim.
 
 For subsequent releases, set repository variable NEXUS_AUTO_PUBLISH to true
-only when ready. A published release then updates configured groups and archives the previous version of the updated file group;
+only when ready. A published localization release then updates the configured main group and archives the previous version of the updated file group;
 missing groups are skipped. Only the main package changes the Nexus mod version.
 No secrets are provided to PR builds and no first upload is automatic.
 
 The public repository and GitHub's automatically generated source archives replace the separate developer ZIP.
 
-The optional keyboard is available through GitHub. Automatic Nexus publication always updates only the main localization. The first keyboard version did not pass automated review; a new, genuinely revised keyboard may be submitted for normal review only by explicit manual dispatch in update mode to its existing verified file group. Do not bypass scanning, create duplicate groups or retry a rejected submission. The keyboard has its own version and never changes the translation page version.
+The optional keyboard is available through GitHub. Automatic Nexus publication always updates only the main localization. A new, genuinely revised keyboard may be submitted for normal review only by explicit manual dispatch in update mode with its keyboard-vX.Y.Z release tag to its existing verified file group. Do not bypass scanning, create duplicate groups or retry a rejected submission. The keyboard has its own version and never changes the translation page version.
 
 Before switching packaging technologies, evaluate Briefcase separately and verify the installer and keyboard runtime on Windows; the first beta stays on its already tested PyInstaller build.
